@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentukan Karir dan Masa Depanmu — Asesmen Perencanaan Karier Super</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk untuk nuansa modern edukatif & futuristik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js & html2canvas CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & VARIABEL WARNA WAJIB
+           ========================================================================== */
+        :root {
+            --bg-main: #0D0D0F;
+            --bg-card: #1A1A22;
+            --bg-glass: rgba(26, 26, 34, 0.72);
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8C0CC;
+            --accent-cyan: #00F0FF;
+            --accent-purple: #B026FF;
+            --accent-indigo: #7B61FF;
+            --border-subtle: rgba(255, 255, 255, 0.15);
+            --grad-primary: linear-gradient(135deg, #00F0FF 0%, #7B61FF 50%, #B026FF 100%);
+            --grad-cyan-purple: linear-gradient(90deg, #00F0FF 0%, #B026FF 100%);
+            --shadow-glow-cyan: 0 0 24px rgba(0, 240, 255, 0.25);
+            --shadow-glow-purple: 0 0 28px rgba(176, 38, 255, 0.22);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Latar Belakang Dekoratif Futuristik (Grid Geometris & Ambient Blur) */
+        .bg-grid-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 44px 44px;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.28;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-cyan {
+            width: 380px;
+            height: 380px;
+            background: var(--accent-cyan);
+            top: -100px;
+            left: -80px;
+        }
+
+        .orb-purple {
+            width: 420px;
+            height: 420px;
+            background: var(--accent-purple);
+            bottom: -120px;
+            right: -100px;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* ==========================================================================
+           3. NAVIGASI SINGLE PAGE (STICKY GLASSMORPHISM)
+           ========================================================================== */
+        header.navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 13, 15, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--grad-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-glow-cyan);
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            list-style: none;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.55rem 0.95rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-btn.active {
+            color: #0D0D0F;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
+        }
+
+        /* Hamburger Mobile */
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 0.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 860px) {
+            .mobile-menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(13, 13, 15, 0.97);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 1rem;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-btn {
+                width: 100%;
+                text-align: left;
+                padding: 0.75rem 1rem;
+                border-radius: var(--radius-sm);
+            }
+        }
+
+        /* ==========================================================================
+           4. LAYOUT UTAMA & GLASSMORPHISM CARD
+           ========================================================================== */
+        main {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeSlideUp 0.45s ease forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--grad-cyan-purple);
+            opacity: 0.75;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.38rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        .gradient-text {
+            background: var(--grad-cyan-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ==========================================================================
+           5. BUTTONS
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1.6rem;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-cyan {
+            background: var(--accent-cyan);
+            color: #0D0D0F;
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.4);
+        }
+
+        .btn-cyan:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 32px rgba(0, 240, 255, 0.65);
+            background: #33F3FF;
+        }
+
+        .btn-gradient {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            box-shadow: 0 6px 24px rgba(123, 97, 255, 0.4);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(176, 38, 255, 0.55);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.08);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* ==========================================================================
+           6. HALAMAN BERANDA (HERO, ILUSTRASI, VIDEO, TUJUAN)
+           ========================================================================== */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 2.25rem;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+            font-weight: 800;
+            line-height: 1.14;
+            margin-bottom: 1.1rem;
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 1.75rem;
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Ilustrasi Perjalanan Karier SMK (SVG Futuristik) */
+        .hero-visual-card {
+            background: radial-gradient(circle at top right, rgba(176, 38, 255, 0.18), transparent 60%),
+                        radial-gradient(circle at bottom left, rgba(0, 240, 255, 0.16), transparent 60%),
+                        var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            box-shadow: var(--shadow-glow-purple);
+            background: #09090B;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.1rem;
+            margin-top: 1.5rem;
+        }
+
+        .goal-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .goal-item:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-3px);
+            background: rgba(0, 240, 255, 0.04);
+        }
+
+        .goal-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(123, 97, 255, 0.18);
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.85rem;
+            font-weight: 800;
+        }
+
+        /* ==========================================================================
+           7. HALAMAN TES PERENCANAAN KARIER (IDENTITAS & STEPPER 30 SOAL)
+           ========================================================================== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .form-group label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            background: #121218;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.16);
+        }
+
+        /* Progress Bar & Indikator */
+        .quiz-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--grad-cyan-purple);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+        }
+
+        .question-card-item {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.35rem;
+            margin-bottom: 1.15rem;
+            transition: var(--transition);
+        }
+
+        .question-card-item.answered {
+            border-color: rgba(0, 240, 255, 0.35);
+            background: rgba(0, 240, 255, 0.02);
+        }
+
+        .q-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.65rem;
+            font-size: 0.8rem;
+        }
+
+        .q-number {
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.12);
+            padding: 0.2rem 0.65rem;
+            border-radius: 6px;
+        }
+
+        .q-dim-tag {
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+        }
+
+        .q-text {
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Pilihan Likert 4 Poin Tanpa Netral */
+        .likert-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.65rem;
+        }
+
+        @media (max-width: 680px) {
+            .likert-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .likert-option {
+            position: relative;
+        }
+
+        .likert-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .likert-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.75rem 0.5rem;
+            background: #13131A;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .likert-label:hover {
+            border-color: var(--accent-indigo);
+            background: rgba(123, 97, 255, 0.1);
+        }
+
+        .likert-code {
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--accent-cyan);
+            margin-bottom: 0.15rem;
+        }
+
+        .likert-desc {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+
+        .likert-option input[type="radio"]:checked + .likert-label {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(176, 38, 255, 0.25));
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.28);
+        }
+
+        .likert-option input[type="radio"]:checked + .likert-label .likert-desc {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Navigator Nomor Soal Cepat */
+        .question-dots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .q-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid var(--border-subtle);
+            background: #14141B;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .q-dot.answered {
+            background: rgba(0, 240, 255, 0.18);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .q-dot.current-step {
+            outline: 2px solid var(--accent-purple);
+            outline-offset: 1px;
+        }
+
+        .quiz-nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* ==========================================================================
+           8. HALAMAN HASIL DAN ANALISIS
+           ========================================================================== */
+        .result-top-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 860px) {
+            .result-top-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .score-highlight-box {
+            background: linear-gradient(145deg, rgba(0, 240, 255, 0.1), rgba(176, 38, 255, 0.14));
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1.25rem 0;
+        }
+
+        .big-score {
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1;
+            background: var(--grad-cyan-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .category-badge {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.45rem 1.1rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            background: rgba(176, 38, 255, 0.22);
+            border: 1px solid var(--accent-purple);
+            color: #FFFFFF;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            height: 340px;
+            margin: 0 auto;
+        }
+
+        .dim-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .dim-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.1rem;
+        }
+
+        .dim-bar-bg {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.6rem;
+        }
+
+        .dim-bar-fill {
+            height: 100%;
+            background: var(--grad-cyan-purple);
+            border-radius: 999px;
+        }
+
+        .highlight-two-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.15rem;
+            margin: 1.25rem 0;
+        }
+
+        @media (max-width: 680px) {
+            .highlight-two-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sub-panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+        }
+
+        .rekomendasi-item {
+            background: rgba(123, 97, 255, 0.09);
+            border-left: 3px solid var(--accent-cyan);
+            padding: 1rem 1.15rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin-bottom: 0.85rem;
+        }
+
+        .action-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-top: 1.75rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* ==========================================================================
+           9. HALAMAN TEORI SUPER (TIMELINE & EDUKASI)
+           ========================================================================== */
+        .timeline-container {
+            position: relative;
+            padding-left: 2rem;
+            margin: 1.75rem 0;
+            border-left: 2px solid rgba(0, 240, 255, 0.35);
+        }
+
+        .timeline-step {
+            position: relative;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+        }
+
+        .timeline-step::before {
+            content: "";
+            position: absolute;
+            left: -2.55rem;
+            top: 1.35rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 12px var(--accent-cyan);
+            border: 3px solid var(--bg-main);
+        }
+
+        .timeline-step.highlight-smk {
+            border-color: var(--accent-cyan);
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.09), rgba(176, 38, 255, 0.09));
+        }
+
+        /* ==========================================================================
+           10. CUSTOM MODAL KONFIRMASI & TOAST NOTIFICATION (PENGGANTI ALERT/CONFIRM)
+           ========================================================================== */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 8, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            max-width: 440px;
+            width: 100%;
+            padding: 1.75rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            animation: fadeSlideUp 0.25s ease;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #1A1A22;
+            border: 1px solid var(--accent-cyan);
+            color: var(--text-primary);
+            padding: 0.9rem 1.35rem;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-glow-cyan);
+            z-index: 1000;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transform: translateY(120%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           11. FOOTER
+           ========================================================================== */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 1.75rem 1.25rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            background: rgba(13, 13, 15, 0.8);
+        }
+
+        /* ==========================================================================
+           12. MEDIA PRINT (CETAK PDF BERSIH)
+           ========================================================================== */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #111111 !important;
+            }
+            .bg-grid-pattern, .ambient-orb, header.navbar, footer, .action-toolbar, .no-print {
+                display: none !important;
+            }
+            main {
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            .page-section {
+                display: none !important;
+            }
+            #section-hasil {
+                display: block !important;
+            }
+            .glass-card, .sub-panel, .dim-card, .score-highlight-box, .rekomendasi-item {
+                background: #FFFFFF !important;
+                color: #111111 !important;
+                border: 1px solid #CCCCCC !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+                break-inside: avoid;
+            }
+            .gradient-text, .big-score {
+                background: none !important;
+                -webkit-text-fill-color: #111111 !important;
+                color: #111111 !important;
+            }
+            .category-badge {
+                background: #EFEFEF !important;
+                color: #111111 !important;
+                border: 1px solid #888888 !important;
+            }
+            p, span, h1, h2, h3, h4, li, strong {
+                color: #111111 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar Belakang Ambient -->
+    <div class="bg-grid-pattern"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-purple"></div>
+
+    <!-- ======================================================================
+         NAVIGASI SINGLE PAGE (5 MENU UTAMA)
+         ====================================================================== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#beranda" class="brand" onclick="navigateTo('beranda'); return false;">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D0D0F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 19 21 12 17 5 21 12 2"></polygon>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">Tentukan karir dan masa depanmu</span>
+                    <span class="brand-sub">Asesmen Perencanaan Karier Super</span>
+                </div>
+            </a>
+
+            <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Buka Menu Navigasi" onclick="toggleMobileMenu()">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><button class="nav-btn active" data-target="beranda" onclick="navigateTo('beranda')">Beranda</button></li>
+                <li><button class="nav-btn" data-target="tes" onclick="navigateTo('tes')">Tes Perencanaan Karier</button></li>
+                <li><button class="nav-btn" data-target="hasil" onclick="navigateTo('hasil')">Hasil dan Analisis</button></li>
+                <li><button class="nav-btn" data-target="teori" onclick="navigateTo('teori')">Teori Super</button></li>
+                <li><button class="nav-btn" data-target="tentang" onclick="navigateTo('tentang')">Tentang / Profil</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================================================================
+             1. HALAMAN BERANDA
+             ================================================================== -->
+        <section id="section-beranda" class="page-section active">
+            <div class="hero-grid">
+                <div>
+                    <span class="badge-pill">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Media Bimbingan &amp; Konseling SMK
+                    </span>
+                    <h1 class="hero-title">
+                        tentukan masa depanmu <span class="gradient-text">dari sekarang</span>
+                    </h1>
+                    <p class="hero-desc">
+                        Masa depan karier tidak terjadi secara kebetulan, melainkan dirancang sejak bangku SMK. Mengenali minat, bakat, kekuatan diri, serta peluang dunia kerja adalah kunci agar kamu siap melangkah mantap menuju kuliah, dunia industri, maupun wirausaha.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-cyan" onclick="navigateTo('tes')">
+                            <span>Mulai Kenali Potensimu</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                        <button class="btn btn-outline" onclick="navigateTo('teori')">
+                            Pelajari Teori Super
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ilustrasi Visual Perjalanan Karier Siswa SMK -->
+                <div class="hero-visual-card">
+                    <svg viewBox="0 0 420 300" width="100%" height="auto" role="img" aria-label="Ilustrasi Perjalanan Karier Siswa SMK">
+                        <defs>
+                            <linearGradient id="roadGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#00F0FF"/>
+                                <stop offset="50%" stop-color="#7B61FF"/>
+                                <stop offset="100%" stop-color="#B026FF"/>
+                            </linearGradient>
+                            <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="5" result="blur"/>
+                                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                            </filter>
+                        </defs>
+                        <!-- Orbit Latar -->
+                        <circle cx="210" cy="150" r="120" fill="none" stroke="rgba(255,255,255,0.08)" stroke-dasharray="6 6"/>
+                        <circle cx="210" cy="150" r="80" fill="none" stroke="rgba(0,240,255,0.15)"/>
+                        
+                        <!-- Jalur Karier Melengkung -->
+                        <path d="M 45 245 Q 150 220 205 150 T 370 55" fill="none" stroke="url(#roadGrad)" stroke-width="5" stroke-linecap="round" filter="url(#neonGlow)"/>
+                        
+                        <!-- Titik 1: Siswa SMK -->
+                        <circle cx="45" cy="245" r="12" fill="#0D0D0F" stroke="#00F0FF" stroke-width="3"/>
+                        <rect x="20" y="263" width="96" height="24" rx="6" fill="rgba(0,240,255,0.15)" stroke="#00F0FF" stroke-width="1"/>
+                        <text x="68" y="279" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">Siswa SMK</text>
+
+                        <!-- Titik 2: Eksplorasi & Potensi -->
+                        <circle cx="205" cy="150" r="14" fill="#0D0D0F" stroke="#7B61FF" stroke-width="3"/>
+                        <rect x="142" y="112" width="126" height="26" rx="6" fill="rgba(123,97,255,0.22)" stroke="#7B61FF" stroke-width="1"/>
+                        <text x="205" y="129" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">Kenali Konsep Diri</text>
+
+                        <!-- Titik 3: Masa Depan Karier -->
+                        <circle cx="370" cy="55" r="15" fill="#B026FF" filter="url(#neonGlow)"/>
+                        <polygon points="370,47 372,53 378,53 373,57 375,63 370,59 365,63 367,57 362,53 368,53" fill="#FFFFFF"/>
+                        <rect x="275" y="16" width="130" height="26" rx="6" fill="rgba(176,38,255,0.25)" stroke="#B026FF" stroke-width="1"/>
+                        <text x="340" y="33" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">Karier &amp; Masa Depan</text>
+
+                        <!-- Kartu Pilihan Jalur -->
+                        <g transform="translate(245, 195)">
+                            <rect width="150" height="78" rx="10" fill="rgba(26,26,34,0.9)" stroke="rgba(255,255,255,0.18)"/>
+                            <text x="14" y="24" fill="#00F0FF" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">3 Jalur Lulusan SMK:</text>
+                            <text x="14" y="42" fill="#B8C0CC" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">• Bekerja di Industri</text>
+                            <text x="14" y="57" fill="#B8C0CC" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">• Melanjutkan Kuliah</text>
+                            <text x="14" y="72" fill="#B8C0CC" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">• Berwirausaha Mandiri</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Embed Video Edukasi Karier -->
+            <div class="glass-card" style="margin-bottom: 2rem;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.1rem;">
+                    <div>
+                        <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem;">Video Edukasi Perencanaan Karier</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Simak pengantar singkat mengapa perencanaan karier sejak SMK sangat menentukan langkah masa depanmu.</p>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1M3ke1EO-KQJEbunuhtl_DBCM_zTqGf-T/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
+                        Buka Video di Tab Baru ↗
+                    </a>
+                </div>
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://drive.google.com/file/d/1M3ke1EO-KQJEbunuhtl_DBCM_zTqGf-T/preview" 
+                        title="Video Edukasi Perencanaan Karier Siswa SMK"
+                        allow="autoplay; fullscreen" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Tujuan Asesmen -->
+            <div class="glass-card">
+                <h2 style="font-size: 1.4rem; margin-bottom: 0.4rem;">Tujuan Asesmen Perencanaan Karier Super</h2>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    Asesmen ini dirancang khusus untuk memetakan tingkat kematangan karier siswa SMK pada lima dimensi utama perkembangan karier:
+                </p>
+                <div class="goals-grid">
+                    <div class="goal-item">
+                        <div class="goal-icon">01</div>
+                        <h3 style="font-size: 1rem; margin-bottom: 0.35rem;">Perencanaan Karier</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Mengukur kesiapan menyusun rencana pendidikan lanjutan maupun target pekerjaan setelah lulus SMK.</p>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-icon">02</div>
+                        <h3 style="font-size: 1rem; margin-bottom: 0.35rem;">Eksplorasi Karier</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Melihat keaktifan menggali informasi jurusan kuliah, lowongan kerja, seminar, dan kunjungan industri.</p>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-icon">03</div>
+                        <h3 style="font-size: 1rem; margin-bottom: 0.35rem;">Pengetahuan Dunia Kerja</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Memahami syarat kualifikasi, sertifikasi kompetensi, prospek, serta risiko bidang pekerjaan.</p>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-icon">04</div>
+                        <h3 style="font-size: 1rem; margin-bottom: 0.35rem;">Pengambilan Keputusan</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Menilai kemandirian dan objektivitas dalam menimbang alternatif pilihan karier tanpa mudah terpengaruh.</p>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-icon">05</div>
+                        <h3 style="font-size: 1rem; margin-bottom: 0.35rem;">Realisme Konsep Diri</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Mengenali keselarasan antara cita-cita karier dengan minat, kemampuan akademik, serta kondisi keluarga.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             2. HALAMAN TES PERENCANAAN KARIER
+             ================================================================== -->
+        <section id="section-tes" class="page-section">
+            <!-- LANGKAH A: FORMULIR IDENTITAS PESERTA -->
+            <div id="identity-step" class="glass-card">
+                <span class="badge-pill">Tahap 1 dari 2 • Data Peserta</span>
+                <h2 style="font-size: 1.65rem; margin-bottom: 0.4rem;">Identitas Siswa SMK</h2>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    Lengkapi data dirimu terlebih dahulu sebelum mengerjakan 30 butir asesmen perencanaan karier. Data tersimpan otomatis di perangkatmu.
+                </p>
+
+                <form id="identityForm" onsubmit="startAssessment(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="inputNama">Nama Lengkap <span style="color: var(--accent-cyan);">*</span></label>
+                            <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Ahmad Rizki Pratama" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputKelas">Kelas / Kompetensi Keahlian <span style="color: var(--accent-cyan);">*</span></label>
+                            <input type="text" id="inputKelas" class="form-control" placeholder="Contoh: XI TKJ 2 / XII Akuntansi" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputSekolah">Asal Sekolah <span style="color: var(--accent-cyan);">*</span></label>
+                            <input type="text" id="inputSekolah" class="form-control" placeholder="Contoh: SMK Negeri 1 ..." required>
+                        </div>
+                    </div>
+
+                    <div style="background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.25); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--text-secondary);">
+                        <strong style="color: var(--accent-cyan);">Petunjuk Pengisian:</strong><br>
+                        Asesmen terdiri dari <strong>30 butir</strong> pernyataan dan pertanyaan yang terbagi menjadi 5 bagian (6 butir per halaman). Pilihlah jawaban yang paling menggambarkan kondisi dirimu saat ini: <strong>SS</strong> (Sangat Setuju), <strong>S</strong> (Setuju), <strong>TS</strong> (Tidak Setuju), atau <strong>STS</strong> (Sangat Tidak Setuju).
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+                        <button type="submit" class="btn btn-cyan">
+                            <span>Mulai Asesmen (30 Soal)</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                        <span id="resumeBadge" style="display: none; font-size: 0.85rem; color: var(--accent-cyan);">
+                            ✓ Progres pengisian sebelumnya ditemukan dan dipulihkan otomatis.
+                        </span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- LANGKAH B: KUISIONER BERTAHAP (6 SOAL PER HALAMAN = 5 HALAMAN) -->
+            <div id="assessment-step" class="glass-card" style="display: none;">
+                <div class="quiz-header">
+                    <div>
+                        <span class="badge-pill" style="margin-bottom: 0.35rem;" id="stepDimensionBadge">Bagian 1/5 • Perencanaan Karier</span>
+                        <h2 style="font-size: 1.3rem;" id="participantHeaderInfo">Peserta: -</h2>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 0.88rem; font-weight: 700; color: var(--accent-cyan);" id="answeredCounterText">
+                            Terjawab: 0 / 30 Soal
+                        </div>
+                        <button type="button" class="btn btn-outline" style="padding: 0.35rem 0.8rem; font-size: 0.78rem; margin-top: 0.35rem;" onclick="editIdentity()">
+                            ✎ Ubah Identitas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar Gradasi Cyan-Ungu -->
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="quizProgressBarContainer">
+                    <div class="progress-fill" id="quizProgressFill"></div>
+                </div>
+
+                <!-- Navigasi Cepat 30 Nomor Soal -->
+                <div class="question-dots" id="questionDotsContainer" aria-label="Navigasi Nomor Soal"></div>
+
+                <!-- Kontainer Soal Halaman Aktif -->
+                <div id="questionsListContainer"></div>
+
+                <!-- Tombol Navigasi Sebelumnya / Selanjutnya / Lihat Hasil -->
+                <div class="quiz-nav-footer">
+                    <button type="button" class="btn btn-outline" id="btnPrevStep" onclick="changeStep(-1)">
+                        ← Sebelumnya
+                    </button>
+
+                    <div style="font-size: 0.85rem; color: var(--text-secondary);" id="stepPageIndicator">
+                        Halaman 1 dari 5 (Soal 1–6)
+                    </div>
+
+                    <button type="button" class="btn btn-cyan" id="btnNextStep" onclick="changeStep(1)">
+                        Selanjutnya →
+                    </button>
+
+                    <button type="button" class="btn btn-gradient" id="btnSubmitQuiz" style="display: none;" onclick="finishAssessment()">
+                        Selesai &amp; Lihat Hasil Analisis ✓
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             3. HALAMAN HASIL DAN ANALISIS
+             ================================================================== -->
+        <section id="section-hasil" class="page-section">
+            <!-- Tampilan jika belum menyelesaikan 30 soal -->
+            <div id="result-locked-view" class="glass-card" style="text-align: center; padding: 3rem 1.5rem;">
+                <div style="width: 64px; height: 64px; border-radius: 50%; background: rgba(176, 38, 255, 0.15); border: 1px solid var(--accent-purple); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; color: var(--accent-cyan);">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Hasil Analisis Belum Tersedia</h2>
+                <p style="color: var(--text-secondary); max-width: 520px; margin: 0 auto 1.5rem;" id="lockedStatusText">
+                    Kamu harus mengisi identitas dan menjawab seluruh <strong>30 butir soal</strong> asesmen terlebih dahulu sebelum dapat melihat skor dan analisis kematangan karier.
+                </p>
+                <button class="btn btn-cyan" onclick="navigateTo('tes')">
+                    Lanjutkan ke Tes Perencanaan Karier
+                </button>
+            </div>
+
+            <!-- Tampilan Laporan Hasil Lengkap (Capture Area untuk PNG & Print) -->
+            <div id="result-report-view" style="display: none;">
+                <div id="printable-result-area" class="glass-card">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <span class="badge-pill" style="margin-bottom: 0.45rem;">Laporan Asesmen Karier Super</span>
+                            <h2 style="font-size: 1.65rem;">Hasil &amp; Analisis Kematangan Karier</h2>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 0.25rem;" id="resIdentityLine">
+                                Nama • Kelas • Sekolah
+                            </p>
+                        </div>
+                        <div style="text-align: right; font-size: 0.82rem; color: var(--text-secondary);">
+                            <div>Tanggal Asesmen:</div>
+                            <strong style="color: var(--text-primary);" id="resDateText">-</strong>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Skor Total & Radar Chart -->
+                    <div class="result-top-grid">
+                        <div class="sub-panel" style="display: flex; flex-direction: column; justify-content: center;">
+                            <h3 style="font-size: 1.05rem; color: var(--text-secondary);">Total Skor Kematangan Karier</h3>
+                            <div class="score-highlight-box">
+                                <div class="big-score" id="resTotalScore">0</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.3rem;">dari rentang skor 30 – 120</div>
+                                <div class="category-badge" id="resCategoryBadge">-</div>
+                            </div>
+                            <p style="font-size: 0.92rem; color: var(--text-secondary);" id="resGeneralInterpretation">
+                                -
+                            </p>
+                        </div>
+
+                        <div class="sub-panel">
+                            <h3 style="font-size: 1.05rem; margin-bottom: 0.5rem; text-align: center;">Profil Radar 5 Dimensi Karier (%)</h3>
+                            <div class="chart-container">
+                                <canvas id="careerRadarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rincian Skor & Persentase 5 Dimensi -->
+                    <h3 style="font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.4rem;">Capaian Setiap Dimensi Karier</h3>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary);">Skor tiap dimensi memiliki rentang 6–24 dengan konversi persentase capaian 0%–100%.</p>
+                    <div class="dim-list" id="resDimensionsGrid"></div>
+
+                    <!-- Dua Dimensi Tertinggi & Dua Dimensi Terendah -->
+                    <div class="highlight-two-grid">
+                        <div class="sub-panel" style="border-color: rgba(0, 240, 255, 0.35);">
+                            <h4 style="color: var(--accent-cyan); font-size: 1rem; margin-bottom: 0.75rem;">
+                                ★ Dua Dimensi dengan Skor Tertinggi (Kekuatan Utama)
+                            </h4>
+                            <div id="resHighestDims"></div>
+                        </div>
+                        <div class="sub-panel" style="border-color: rgba(176, 38, 255, 0.4);">
+                            <h4 style="color: var(--accent-purple); font-size: 1rem; margin-bottom: 0.75rem;">
+                                ▲ Dua Dimensi dengan Skor Terendah (Prioritas Pengembangan)
+                            </h4>
+                            <div id="resLowestDims"></div>
+                        </div>
+                    </div>
+
+                    <!-- Interpretasi Mendalam & Rekomendasi Layanan BK Spesifik -->
+                    <div class="sub-panel" style="margin-top: 1.25rem;">
+                        <h3 style="font-size: 1.15rem; margin-bottom: 0.6rem;">Interpretasi Hasil &amp; Rekomendasi Tindak Lanjut Layanan BK</h3>
+                        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1rem;" id="resDetailedNarrative"></p>
+                        <div id="resBkRecommendations"></div>
+                    </div>
+
+                    <!-- Toolbar Aksi Hasil -->
+                    <div class="action-toolbar no-print">
+                        <button type="button" class="btn btn-cyan" onclick="window.print()">
+                            🖨 Cetak PDF
+                        </button>
+                        <button type="button" class="btn btn-gradient" id="btnSavePng" onclick="downloadResultPNG()">
+                            🖼 Simpan PNG
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="shareResult()">
+                            📤 Bagikan Hasil
+                        </button>
+                        <button type="button" class="btn btn-outline" style="margin-left: auto; border-color: rgba(176,38,255,0.5);" onclick="openResetModal()">
+                            ↻ Ulangi Tes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             4. HALAMAN TEORI SUPER
+             ================================================================== -->
+        <section id="section-teori" class="page-section">
+            <div class="glass-card" style="margin-bottom: 1.5rem;">
+                <span class="badge-pill">Landasan Teoretis Bimbingan &amp; Konseling</span>
+                <h2 style="font-size: 1.75rem; margin-bottom: 0.6rem;">Teori Perkembangan Karier Donald E. Super</h2>
+                <p style="color: var(--text-secondary); font-size: 0.98rem;">
+                    Donald E. Super memandang karier bukan sekadar memilih satu pekerjaan secara mendadak saat lulus sekolah, melainkan sebuah <strong>proses perkembangan seumur hidup</strong> yang mencerminkan siapa diri kita.
+                </p>
+
+                <div class="goals-grid" style="margin-top: 1.5rem;">
+                    <div class="goal-item">
+                        <h3 style="color: var(--accent-cyan); font-size: 1.05rem; margin-bottom: 0.45rem;">1. Konsep Perkembangan Karier</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                            Karier berkembang secara bertahap seiring bertambahnya usia, pengalaman belajar, dan pemahaman terhadap dunia kerja. Setiap tahap memiliki tugas perkembangan yang perlu dipersiapkan.
+                        </p>
+                    </div>
+                    <div class="goal-item">
+                        <h3 style="color: var(--accent-cyan); font-size: 1.05rem; margin-bottom: 0.45rem;">2. Konsep Diri (Self-Concept)</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                            Konsep diri adalah cara kamu memandang dirimu sendiri: apa minatmu, di mana bakat dan kekuatanmu, nilai apa yang kamu pegang, serta bagaimana kondisi kemampuanmu saat ini.
+                        </p>
+                    </div>
+                    <div class="goal-item">
+                        <h3 style="color: var(--accent-cyan); font-size: 1.05rem; margin-bottom: 0.45rem;">3. Konsep Diri &amp; Pilihan Karier</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                            Menurut Super, memilih pekerjaan atau jurusan kuliah adalah bentuk <strong>menerjemahkan konsep diri ke dalam peran pekerjaan</strong>. Semakin jelas konsep dirimu, semakin tepat pilihan kariermu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ilustrasi Timeline 5 Tahap Perkembangan Karier Super -->
+            <div class="glass-card" style="margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.35rem; margin-bottom: 0.4rem;">Timeline Tahapan Perkembangan Karier (Donald E. Super)</h3>
+                <p style="color: var(--text-secondary); font-size: 0.92rem;">Posisi siswa SMK berada pada fase krusial transisi dari remaja menuju dewasa muda:</p>
+
+                <div class="timeline-container">
+                    <div class="timeline-step">
+                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent-cyan);">TAHAP 1 • USIA 0–14 TAHUN</span>
+                        <h4 style="font-size: 1.05rem; margin: 0.2rem 0;">Growth (Pertumbuhan)</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Mulai membentuk gambaran awal tentang diri, mengenali hal yang disukai, serta mengamati berbagai jenis pekerjaan di lingkungan sekitar.</p>
+                    </div>
+
+                    <div class="timeline-step highlight-smk">
+                        <span style="font-size: 0.78rem; font-weight: 800; color: var(--accent-cyan);">TAHAP 2 • USIA 15–24 TAHUN (POSISI SISWA SMK)</span>
+                        <h4 style="font-size: 1.1rem; margin: 0.2rem 0;">Exploration (Eksplorasi) ★</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-primary);">
+                            Siswa SMK berada tepat di fase ini! Tugas utamanya adalah menggali informasi karier, mencoba keterampilan kejuruan (seperti PKL/Prakerin), mengkristalisasi pilihan, dan mengambil keputusan awal (bekerja, kuliah, atau wirausaha).
+                        </p>
+                    </div>
+
+                    <div class="timeline-step">
+                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent-purple);">TAHAP 3 • USIA 25–44 TAHUN</span>
+                        <h4 style="font-size: 1.05rem; margin: 0.2rem 0;">Establishment (Pemantapan)</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Memasuki dunia kerja secara nyata, membangun stabilitas posisi, meningkatkan kompetensi profesional, dan meniti jenjang karier.</p>
+                    </div>
+
+                    <div class="timeline-step">
+                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent-purple);">TAHAP 4 • USIA 45–64 TAHUN</span>
+                        <h4 style="font-size: 1.05rem; margin: 0.2rem 0;">Maintenance (Pemeliharaan)</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Mempertahankan pencapaian karier, memperbarui keterampilan agar tetap relevan dengan perkembangan zaman dan teknologi.</p>
+                    </div>
+
+                    <div class="timeline-step" style="margin-bottom: 0;">
+                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);">TAHAP 5 • USIA 65+ TAHUN</span>
+                        <h4 style="font-size: 1.05rem; margin: 0.2rem 0;">Decline / Disengagement (Penurunan / Masa Pensiun)</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Mengurangi aktivitas pekerjaan formal dan merancang peran baru di masa purnabakti.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Relevansi Siswa SMK & Hubungan 5 Dimensi Asesmen -->
+            <div class="glass-card">
+                <h3 style="font-size: 1.3rem; margin-bottom: 0.75rem;">Relevansi Teori Super bagi Siswa SMK &amp; 5 Dimensi Asesmen</h3>
+                <p style="color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 1rem;">
+                    Siswa SMK memiliki keunggulan karena dibekali keterampilan kejuruan spesifik sejak dini. Namun, setelah lulus kamu dihadapkan pada keputusan strategis (Bekerja, Melanjutkan Studi, atau Wirausaha). Konsep <strong>Kematangan Karier (Career Maturity)</strong> dari Donald E. Super diukur langsung melalui 5 dimensi pada aplikasi ini:
+                </p>
+                <ul style="list-style: none; display: grid; gap: 0.75rem; font-size: 0.92rem;">
+                    <li style="background: rgba(255,255,255,0.03); padding: 0.85rem 1rem; border-radius: 10px; border-left: 3px solid var(--accent-cyan);">
+                        <strong>1. Perencanaan Karier:</strong> Kesadaran siswa SMK untuk menyiapkan langkah nyata menuju masa depan sejak sekarang.
+                    </li>
+                    <li style="background: rgba(255,255,255,0.03); padding: 0.85rem 1rem; border-radius: 10px; border-left: 3px solid var(--accent-cyan);">
+                        <strong>2. Eksplorasi Karier:</strong> Keaktifan memanfaatkan sumber informasi (guru BK, internet, edu-fair, industri).
+                    </li>
+                    <li style="background: rgba(255,255,255,0.03); padding: 0.85rem 1rem; border-radius: 10px; border-left: 3px solid var(--accent-indigo);">
+                        <strong>3. Pengetahuan Dunia Kerja:</strong> Pemahaman tentang struktur pekerjaan, syarat kompetensi, sertifikasi, dan risiko kerja.
+                    </li>
+                    <li style="background: rgba(255,255,255,0.03); padding: 0.85rem 1rem; border-radius: 10px; border-left: 3px solid var(--accent-purple);">
+                        <strong>4. Pengambilan Keputusan Karier:</strong> Kemampuan menimbang alternatif dan konsekuensi secara mandiri.
+                    </li>
+                    <li style="background: rgba(255,255,255,0.03); padding: 0.85rem 1rem; border-radius: 10px; border-left: 3px solid var(--accent-purple);">
+                        <strong>5. Realisme / Kristalisasi Konsep Diri:</strong> Kesesuaian antara cita-cita karier dengan potensi diri, nilai akademik, dan realitas dukungan keluarga.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             5. HALAMAN TENTANG / PROFIL
+             ================================================================== -->
+        <section id="section-tentang" class="page-section">
+            <div class="glass-card">
+                <span class="badge-pill">Profil Media Digital BK</span>
+                <h2 style="font-size: 1.75rem; margin-bottom: 0.25rem;">tentukan masa depanmu dari sekarang</h2>
+                <p style="color: var(--accent-cyan); font-weight: 600; font-size: 1rem; margin-bottom: 1.5rem;">
+                    Asesmen Perencanaan Karier Super
+                </p>
+
+                <div class="highlight-two-grid">
+                    <div class="sub-panel">
+                        <h3 style="font-size: 1.05rem; margin-bottom: 0.65rem; color: var(--accent-cyan);">Informasi Media</h3>
+                        <table style="width: 100%; font-size: 0.9rem; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 0.45rem 0; color: var(--text-secondary); width: 42%;">Nama Aplikasi</td>
+                                <td style="padding: 0.45rem 0; font-weight: 600;">tentukan masa depanmu dari sekarang</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem 0; color: var(--text-secondary);">Subjudul</td>
+                                <td style="padding: 0.45rem 0; font-weight: 600;">Asesmen Perencanaan Karier Super</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem 0; color: var(--text-secondary);">Bidang Layanan</td>
+                                <td style="padding: 0.45rem 0; font-weight: 600;">Bimbingan dan Konseling (Layanan Karier)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem 0; color: var(--text-secondary);">Sasaran Pengguna</td>
+                                <td style="padding: 0.45rem 0; font-weight: 600;">Siswa Sekolah Menengah Kejuruan (SMK)</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="sub-panel">
+                        <h3 style="font-size: 1.05rem; margin-bottom: 0.65rem; color: var(--accent-purple);">Tujuan Pengembangan Media</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65;">
+                            Media interaktif ini dikembangkan untuk memfasilitasi Guru BK dan siswa SMK dalam melakukan asesmen kebutuhan perencanaan karier secara mandiri, cepat, dan akurat. Hasil asesmen menjadi dasar pemberian layanan informasi, bimbingan kelompok, maupun konseling individu yang tepat sasaran.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Identitas Pengembang -->
+                <div class="sub-panel" style="margin-top: 1.25rem; border-color: rgba(0, 240, 255, 0.3);">
+                    <div style="margin-bottom: 1rem;">
+                        <h3 style="font-size: 1.05rem;">Tim Pengembang Media</h3>
+                    </div>
+
+                    <!-- Grid 3 Foto Pengembang -->
+                    <div id="devTeamGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                        <!-- Pengembang 1 -->
+                        <div style="background: rgba(13, 13, 15, 0.65); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.1rem; text-align: center;">
+                            <div style="width: 112px; height: 112px; margin: 0 auto 0.85rem; border-radius: 50%; padding: 3px; background: var(--grad-cyan-purple); box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);">
+                                <img 
+                                    src="https://drive.google.com/thumbnail?id=12iaMu1y31s-jW4LFIc3ZUO-EjhIm_Uff&sz=w600" 
+                                    alt="David Yudha Pratama"
+                                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #1A1A22;"
+                                    onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/12iaMu1y31s-jW4LFIc3ZUO-EjhIm_Uff=s600';"
+                                >
+                            </div>
+                            <h4 id="dispDevName1" style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.2rem;">David Yudha Pratama</h4>
+                            <p id="dispDevRole1" style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">Tim Pengembang Media BK</p>
+                        </div>
+
+                        <!-- Pengembang 2 -->
+                        <div style="background: rgba(13, 13, 15, 0.65); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.1rem; text-align: center;">
+                            <div style="width: 112px; height: 112px; margin: 0 auto 0.85rem; border-radius: 50%; padding: 3px; background: var(--grad-cyan-purple); box-shadow: 0 0 18px rgba(123, 97, 255, 0.25);">
+                                <img 
+                                    src="https://drive.google.com/thumbnail?id=149Eg3D3i1YGTzyzEm34JFcwSPT4mQHtS&sz=w600" 
+                                    alt="Daffa Rafianto Putra"
+                                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #1A1A22;"
+                                    onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/149Eg3D3i1YGTzyzEm34JFcwSPT4mQHtS=s600';"
+                                >
+                            </div>
+                            <h4 id="dispDevName2" style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.2rem;">Daffa Rafianto Putra</h4>
+                            <p id="dispDevRole2" style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">Tim Pengembang Media BK</p>
+                        </div>
+
+                        <!-- Pengembang 3 -->
+                        <div style="background: rgba(13, 13, 15, 0.65); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.1rem; text-align: center;">
+                            <div style="width: 112px; height: 112px; margin: 0 auto 0.85rem; border-radius: 50%; padding: 3px; background: var(--grad-cyan-purple); box-shadow: 0 0 18px rgba(176, 38, 255, 0.25);">
+                                <img 
+                                    src="https://drive.google.com/thumbnail?id=1nG7r5oxrB7AuUM6qt4AcRvbNjgtwPMbX&sz=w600" 
+                                    alt="Muhammad Rifky Perdana"
+                                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #1A1A22;"
+                                    onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1nG7r5oxrB7AuUM6qt4AcRvbNjgtwPMbX=s600';"
+                                >
+                            </div>
+                            <h4 id="dispDevName3" style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.2rem;">Muhammad Rifky Perdana</h4>
+                            <p id="dispDevRole3" style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">Tim Pengembang Media BK</p>
+                        </div>
+                    </div>
+
+                    <div id="devProfileDisplay" style="font-size: 0.92rem; color: var(--text-secondary); display: grid; gap: 0.4rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle);">
+                        <div><strong style="color: var(--text-primary);">Instansi / Program Studi:</strong> <span id="dispDevInst">Bimbingan dan Konseling — Pendidikan Profesi / Sarjana BK</span></div>
+                        <div><strong style="color: var(--text-primary);">Kontak / Email:</strong> <span id="dispDevContact">bk.kariersmk@example.id</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Tentukan karir dan masa depanmu</strong> — Asesmen Perencanaan Karier Super</p>
+        <p style="font-size: 0.78rem; margin-top: 0.25rem;">Media Interaktif Bimbingan dan Konseling untuk Siswa SMK • 100% Client-Side Privacy</p>
+    </footer>
+
+    <!-- Modal Konfirmasi Ulangi Tes (Menggantikan confirm() bawaan browser) -->
+    <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+        <div class="modal-box">
+            <h3 id="resetModalTitle" style="font-size: 1.25rem; margin-bottom: 0.6rem; color: var(--text-primary);">
+                Konfirmasi Ulangi Tes
+            </h3>
+            <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                Apakah kamu yakin ingin mengulang tes dari awal? Seluruh data identitas dan jawaban asesmen sebelumnya akan dihapus permanen dari penyimpanan perangkat ini.
+            </p>
+            <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+                <button type="button" class="btn btn-outline" style="padding: 0.6rem 1.15rem;" onclick="closeResetModal()">Batal</button>
+                <button type="button" class="btn btn-cyan" style="padding: 0.6rem 1.15rem;" onclick="confirmResetAssessment()">Ya, Hapus &amp; Ulangi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ======================================================================
+         JAVASCRIPT LOGIC (ALGORITMA SKORING 30 SOAL, STATE, RADAR CHART, EXPORT)
+         ====================================================================== -->
+    <script>
+        /**
+         * 1. DATA BANK SOAL (TEPAT 30 BUTIR SESUAI SPESIFIKASI TANPA PERUBAHAN REDAKSI)
+         * Daftar soal unfavorable: 3, 5, 6, 9, 11, 12, 15, 17, 18, 21, 23, 24, 27, 29, 30.
+         */
+        const DIMENSIONS_META = [
+            {
+                id: 'planning',
+                name: 'Perencanaan Karier',
+                shortName: 'Perencanaan Karier',
+                range: [1, 6],
+                bkRecommendation: 'Berikan layanan informasi dan bimbingan kelompok tentang penyusunan rencana pendidikan lanjutan serta target karier.'
+            },
+            {
+                id: 'exploration',
+                name: 'Eksplorasi Karier',
+                shortName: 'Eksplorasi Karier',
+                range: [7, 12],
+                bkRecommendation: 'Berikan layanan informasi melalui eksplorasi jurusan kuliah, lowongan pekerjaan, seminar karier, dan kunjungan industri.'
+            },
+            {
+                id: 'worldOfWork',
+                name: 'Pengetahuan Dunia Kerja',
+                shortName: 'Pengetahuan Dunia Kerja',
+                range: [13, 18],
+                bkRecommendation: 'Berikan layanan informasi mengenai persyaratan pekerjaan, kompetensi yang dibutuhkan, sertifikasi, dan peluang karier sesuai bidang keahlian siswa.'
+            },
+            {
+                id: 'decisionMaking',
+                name: 'Pengambilan Keputusan Karier',
+                shortName: 'Pengambilan Keputusan Karier',
+                range: [19, 24],
+                bkRecommendation: 'Berikan bimbingan kelompok atau konseling individu untuk membantu siswa mempertimbangkan alternatif, risiko, dan konsekuensi pilihan karier.'
+            },
+            {
+                id: 'realism',
+                name: 'Realisme / Kristalisasi Konsep Diri',
+                shortName: 'Realisme / Kristalisasi Konsep Diri',
+                range: [25, 30],
+                bkRecommendation: 'Berikan layanan pengembangan diri untuk membantu siswa mengenali kelebihan, kekurangan, minat, kemampuan, serta menyesuaikan cita-cita dengan kondisi yang dimiliki.'
+            }
+        ];
+
+        const UNFAVORABLE_NUMBERS = new Set([3, 5, 6, 9, 11, 12, 15, 17, 18, 21, 23, 24, 27, 29, 30]);
+
+        const QUESTIONS = [
+            // A. Perencanaan Karier (1-6)
+            { num: 1, dimIndex: 0, text: 'Saya sudah menyusun rencana mengenai pendidikan lanjutan atau pekerjaan yang ingin saya tempuh setelah lulus SMK.' },
+            { num: 2, dimIndex: 0, text: 'Saya berusaha mempersiapkan diri sejak sekarang untuk mencapai cita-cita karier saya.' },
+            { num: 3, dimIndex: 0, text: 'Saya merasa tidak perlu merencanakan masa depan karena masih memiliki banyak waktu.' },
+            { num: 4, dimIndex: 0, text: 'Apakah Anda sudah membuat daftar langkah konkret (seperti mengikuti pelatihan atau bimbingan belajar) guna mewujudkan rencana karier setelah lulus?' },
+            { num: 5, dimIndex: 0, text: 'Apakah Anda masih belum memikirkan hal spesifik yang akan Anda lakukan setelah lulus dari SMK?' },
+            { num: 6, dimIndex: 0, text: 'Apakah Anda sering merasa bingung saat diminta menjelaskan target karier Anda dalam lima tahun ke depan?' },
+
+            // B. Eksplorasi Karier (7-12)
+            { num: 7, dimIndex: 1, text: 'Saya aktif mencari informasi tentang berbagai jurusan kuliah atau lowongan kerja yang sesuai dengan minat saya.' },
+            { num: 8, dimIndex: 1, text: 'Saya mencari informasi tentang pekerjaan melalui internet, guru BK, maupun orang-orang yang berpengalaman.' },
+            { num: 9, dimIndex: 1, text: 'Saya merasa cukup mengetahui pilihan karier tanpa perlu mencari informasi lebih lanjut.' },
+            { num: 10, dimIndex: 1, text: 'Apakah Anda pernah mengikuti kegiatan pameran pendidikan (edu-fair), seminar karier, atau kunjungan industri untuk mengenal pilihan karier?' },
+            { num: 11, dimIndex: 1, text: 'Apakah Anda jarang meluangkan waktu untuk mencari informasi peluang pendidikan atau pekerjaan setelah lulus SMK?' },
+            { num: 12, dimIndex: 1, text: 'Apakah Anda cenderung menunda mencari informasi peluang kerja maupun pendaftaran kuliah hingga menjelang kelulusan?' },
+
+            // C. Pengetahuan Dunia Kerja (13-18)
+            { num: 13, dimIndex: 2, text: 'Saya mengetahui jenjang pendidikan atau sertifikasi yang harus ditemuh untuk mencapai pekerjaan yang saya inginkan.' },
+            { num: 14, dimIndex: 2, text: 'Saya memahami keterampilan teknis dan non-teknis yang dibutuhkan dalam bidang pekerjaan yang saya minati.' },
+            { num: 15, dimIndex: 2, text: 'Saya tidak tertarik mencari tahu tugas dan tanggung jawab dari pekerjaan yang saya inginkan.' },
+            { num: 16, dimIndex: 2, text: 'Apakah Anda mengetahui prospek gaji, jenjang karier, serta risiko kerja pada bidang profesi yang Anda minati?' },
+            { num: 17, dimIndex: 2, text: 'Apakah Anda masih belum mengetahui persyaratan pendidikan atau keahlian khusus untuk pekerjaan yang Anda cita-citakan?' },
+            { num: 18, dimIndex: 2, text: 'Apakah Anda masih belum memahami perbedaan tuntutan kerja antara bekerja di industri dengan berwirausaha di bidang keahlian Anda?' },
+
+            // D. Pengambilan Keputusan Karier (19-24)
+            { num: 19, dimIndex: 3, text: 'Saya mempertimbangkan minat dan kemampuan diri sebelum menentukan pilihan jurusan kuliah atau pekerjaan.' },
+            { num: 20, dimIndex: 3, text: 'Saya mampu menentukan pilihan karier meskipun terdapat beberapa alternatif yang menarik.' },
+            { num: 21, dimIndex: 3, text: 'Saya kesulitan menentukan pilihan karier karena terlalu banyak pendapat dari orang lain.' },
+            { num: 22, dimIndex: 3, text: 'Apakah Anda terbiasa membandingkan keuntungan dan risiko dari setiap pilihan karier sebelum mengambil keputusan?' },
+            { num: 23, dimIndex: 3, text: 'Apakah Anda sering mengikuti pilihan teman karena takut salah menentukan jurusan kuliah atau pekerjaan?' },
+            { num: 24, dimIndex: 3, text: 'Apakah Anda sering mengubah-ubah keputusan pilihan karier setiap kali mendengar cerita baru dari orang lain?' },
+
+            // E. Realisme / Kristalisasi Konsep Diri (25-30)
+            { num: 25, dimIndex: 4, text: 'Saya memilih jurusan atau pekerjaan yang sesuai dengan minat dan kemampuan diri saya.' },
+            { num: 26, dimIndex: 4, text: 'Saya memahami kelebihan dan kekurangan diri yang dapat memengaruhi pilihan karier saya.' },
+            { num: 27, dimIndex: 4, text: 'Saya merasa tidak perlu mempertimbangkan kemampuan akademis dan kondisi keluarga dalam menentukan pilihan karier.' },
+            { num: 28, dimIndex: 4, text: 'Apakah Anda menyelaraskan cita-cita karier Anda dengan nilai akademik, kondisi fisik, serta dukungan ekonomi keluarga saat ini?' },
+            { num: 29, dimIndex: 4, text: 'Apakah Anda memilih cita-cita hanya karena mengikuti keinginan orang lain tanpa mempertimbangkan kemampuan diri sendiri?' },
+            { num: 30, dimIndex: 4, text: 'Apakah Anda tetap memaksakan suatu pilihan karier meskipun menyadari kemampuan Anda belum memenuhi syarat di bidang tersebut?' }
+        ];
+
+        // Perbaiki potensi salah ketik kecil pada soal no 13 agar 100% identik dengan naskah asli
+        QUESTIONS[12].text = 'Saya mengetahui jenjang pendidikan atau sertifikasi yang harus ditempuh untuk mencapai pekerjaan yang saya inginkan.';
+
+        const LIKERT_CHOICES = [
+            { code: 'SS', label: 'Sangat Setuju' },
+            { code: 'S', label: 'Setuju' },
+            { code: 'TS', label: 'Tidak Setuju' },
+            { code: 'STS', label: 'Sangat Tidak Setuju' }
+        ];
+
+        /**
+         * 2. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+         */
+        const STORAGE_KEY = 'asesmen_karier_super_smk_v1';
+        const DEV_STORAGE_KEY = 'asesmen_karier_dev_profile_v1';
+
+        /**
+         * KONFIGURASI GOOGLE SHEETS (Ganti dengan URL Web App dari Google Apps Script Anda)
+         * Biarkan kosong ('') jika belum dihubungkan.
+         */
+        const GOOGLE_SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyfhnhfRBHuJCnSm1Ssu5pHZ3Szk8jOJxgQm9IptYeE-z5Ge5E9th0GhcrF2m4UYDT2aQ/exec';
+
+        let appState = {
+            identity: {
+                nama: '',
+                kelas: '',
+                sekolah: ''
+            },
+            answers: {}, // key: nomor soal (1..30), value: 'SS' | 'S' | 'TS' | 'STS'
+            currentStep: 0, // 0..4 (masing-masing halaman 6 soal)
+            completedAt: null
+        };
+
+        let radarChartInstance = null;
+
+        function loadStateFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        appState = {
+                            identity: parsed.identity || { nama: '', kelas: '', sekolah: '' },
+                            answers: parsed.answers || {},
+                            currentStep: Number.isInteger(parsed.currentStep) ? parsed.currentStep : 0,
+                            completedAt: parsed.completedAt || null
+                        };
+                    }
+                }
+            } catch (e) {
+                console.error('Gagal memuat state dari localStorage:', e);
+            }
+        }
+
+        function saveStateToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('Gagal menyimpan state ke localStorage:', e);
+            }
+        }
+
+        /**
+         * 3. NAVIGASI SINGLE PAGE
+         */
+        function navigateTo(pageId) {
+            const validPages = ['beranda', 'tes', 'hasil', 'teori', 'tentang'];
+            if (!validPages.includes(pageId)) pageId = 'beranda';
+
+            // Sembunyikan semua section & aktifkan yang dipilih
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            const targetSec = document.getElementById(`section-${pageId}`);
+            if (targetSec) targetSec.classList.add('active');
+
+            // Update tombol navigasi aktif
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.target === pageId);
+            });
+
+            // Tutup menu mobile jika terbuka
+            document.getElementById('navLinks').classList.remove('open');
+
+            // Sinkronisasi tampilan spesifik halaman
+            if (pageId === 'tes') {
+                syncTesPageView();
+            } else if (pageId === 'hasil') {
+                renderResultPage();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        /**
+         * 4. PENGELOLAAN IDENTITAS & FORMULIR ASESMEN BERTAHAP
+         */
+        function isIdentityValid() {
+            const { nama, kelas, sekolah } = appState.identity;
+            return nama.trim().length > 0 && kelas.trim().length > 0 && sekolah.trim().length > 0;
+        }
+
+        function getAnsweredCount() {
+            let count = 0;
+            for (let i = 1; i <= 30; i++) {
+                if (appState.answers[i] && ['SS', 'S', 'TS', 'STS'].includes(appState.answers[i])) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        function syncTesPageView() {
+            // Isi field identitas dari state
+            document.getElementById('inputNama').value = appState.identity.nama || '';
+            document.getElementById('inputKelas').value = appState.identity.kelas || '';
+            document.getElementById('inputSekolah').value = appState.identity.sekolah || '';
+
+            const answered = getAnsweredCount();
+            const resumeBadge = document.getElementById('resumeBadge');
+            resumeBadge.style.display = (isIdentityValid() || answered > 0) ? 'inline-block' : 'none';
+
+            if (isIdentityValid()) {
+                document.getElementById('identity-step').style.display = 'none';
+                document.getElementById('assessment-step').style.display = 'block';
+                renderAssessmentStep();
+            } else {
+                document.getElementById('identity-step').style.display = 'block';
+                document.getElementById('assessment-step').style.display = 'none';
+            }
+        }
+
+        function startAssessment(event) {
+            event.preventDefault();
+            const nama = document.getElementById('inputNama').value.trim();
+            const kelas = document.getElementById('inputKelas').value.trim();
+            const sekolah = document.getElementById('inputSekolah').value.trim();
+
+            if (!nama || !kelas || !sekolah) {
+                showToast('Harap lengkapi Nama Lengkap, Kelas, dan Asal Sekolah.');
+                return;
+            }
+
+            appState.identity = { nama, kelas, sekolah };
+            saveStateToStorage();
+            syncTesPageView();
+            showToast('Identitas tersimpan. Silakan kerjakan asesmen!');
+        }
+
+        function editIdentity() {
+            document.getElementById('assessment-step').style.display = 'none';
+            document.getElementById('identity-step').style.display = 'block';
+        }
+
+        function renderAssessmentStep() {
+            const step = appState.currentStep; // 0..4
+            const dim = DIMENSIONS_META[step];
+            const startNum = step * 6 + 1;
+            const endNum = startNum + 5;
+            const answeredCount = getAnsweredCount();
+
+            // Header Info
+            document.getElementById('stepDimensionBadge').textContent = `Bagian ${step + 1}/5 • ${dim.name}`;
+            document.getElementById('participantHeaderInfo').textContent = `${appState.identity.nama} (${appState.identity.kelas})`;
+            document.getElementById('answeredCounterText').textContent = `Terjawab: ${answeredCount} / 30 Soal`;
+
+            // Progress Bar
+            const pct = Math.round((answeredCount / 30) * 100);
+            document.getElementById('quizProgressFill').style.width = `${pct}%`;
+            document.getElementById('quizProgressBarContainer').setAttribute('aria-valuenow', answeredCount);
+
+            // Render Dots 1..30
+            const dotsContainer = document.getElementById('questionDotsContainer');
+            dotsContainer.innerHTML = '';
+            for (let i = 1; i <= 30; i++) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'q-dot';
+                if (appState.answers[i]) dot.classList.add('answered');
+                if (i >= startNum && i <= endNum) dot.classList.add('current-step');
+                dot.textContent = i;
+                dot.title = `Soal nomor ${i}${appState.answers[i] ? ' (Sudah dijawab)' : ' (Belum dijawab)'}`;
+                dot.onclick = () => {
+                    appState.currentStep = Math.floor((i - 1) / 6);
+                    saveStateToStorage();
+                    renderAssessmentStep();
+                };
+                dotsContainer.appendChild(dot);
+            }
+
+            // Render 6 Soal pada Step Aktif
+            const listContainer = document.getElementById('questionsListContainer');
+            listContainer.innerHTML = '';
+
+            const stepQuestions = QUESTIONS.slice(startNum - 1, endNum);
+            stepQuestions.forEach(q => {
+                const selectedVal = appState.answers[q.num] || '';
+                const card = document.createElement('div');
+                card.className = `question-card-item ${selectedVal ? 'answered' : ''}`;
+                card.id = `q-card-${q.num}`;
+
+                let optionsHtml = '';
+                LIKERT_CHOICES.forEach(choice => {
+                    const checkedAttr = selectedVal === choice.code ? 'checked' : '';
+                    optionsHtml += `
+                        <label class="likert-option">
+                            <input type="radio" name="q_${q.num}" value="${choice.code}" ${checkedAttr} onchange="handleSelectAnswer(${q.num}, '${choice.code}')">
+                            <span class="likert-label">
+                                <span class="likert-code">${choice.code}</span>
+                                <span class="likert-desc">${choice.label}</span>
+                            </span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="q-meta">
+                        <span class="q-number">Soal #${q.num}</span>
+                        <span class="q-dim-tag">${dim.name}</span>
+                    </div>
+                    <div class="q-text">${q.text}</div>
+                    <div class="likert-grid">
+                        ${optionsHtml}
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+
+            // Footer Navigasi Step
+            document.getElementById('stepPageIndicator').textContent = `Halaman ${step + 1} dari 5 (Soal ${startNum}–${endNum})`;
+            document.getElementById('btnPrevStep').disabled = (step === 0);
+
+            if (step < 4) {
+                document.getElementById('btnNextStep').style.display = 'inline-flex';
+                document.getElementById('btnSubmitQuiz').style.display = 'none';
+            } else {
+                document.getElementById('btnNextStep').style.display = 'none';
+                document.getElementById('btnSubmitQuiz').style.display = 'inline-flex';
+            }
+        }
+
+        function handleSelectAnswer(questionNum, value) {
+            appState.answers[questionNum] = value;
+            saveStateToStorage();
+
+            // Update visual kartu & progress secara instan tanpa render ulang seluruh DOM soal
+            const card = document.getElementById(`q-card-${questionNum}`);
+            if (card) card.classList.add('answered');
+
+            const answeredCount = getAnsweredCount();
+            document.getElementById('answeredCounterText').textContent = `Terjawab: ${answeredCount} / 30 Soal`;
+            const pct = Math.round((answeredCount / 30) * 100);
+            document.getElementById('quizProgressFill').style.width = `${pct}%`;
+
+            // Update dot
+            const dots = document.getElementById('questionDotsContainer').children;
+            if (dots[questionNum - 1]) {
+                dots[questionNum - 1].classList.add('answered');
+            }
+        }
+
+        function changeStep(delta) {
+            const nextStep = appState.currentStep + delta;
+            if (nextStep >= 0 && nextStep <= 4) {
+                appState.currentStep = nextStep;
+                saveStateToStorage();
+                renderAssessmentStep();
+                document.getElementById('assessment-step').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function finishAssessment() {
+            // Validasi ketat: seluruh 30 soal wajib dijawab
+            const missingNumbers = [];
+            for (let i = 1; i <= 30; i++) {
+                if (!appState.answers[i]) {
+                    missingNumbers.push(i);
+                }
+            }
+
+            if (missingNumbers.length > 0) {
+                const firstMissing = missingNumbers[0];
+                appState.currentStep = Math.floor((firstMissing - 1) / 6);
+                saveStateToStorage();
+                renderAssessmentStep();
+                showToast(`Masih ada ${missingNumbers.length} soal belum dijawab (mulai nomor ${firstMissing}).`);
+                return;
+            }
+
+            if (!appState.completedAt) {
+                appState.completedAt = new Date().toLocaleDateString('id-ID', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                });
+            }
+            saveStateToStorage();
+
+            // Kirim hasil & seluruh 30 jawaban ke Google Sheets secara otomatis
+            const results = calculateAssessmentResults();
+            if (results) {
+                sendResultsToGoogleSheet(results);
+            }
+
+            showToast('Asesmen selesai! Menampilkan hasil analisis...');
+            navigateTo('hasil');
+        }
+
+        /**
+         * 5B. KIRIM DATA JAWABAN & HASIL KE GOOGLE SHEETS (via Google Apps Script Web App)
+         */
+        async function sendResultsToGoogleSheet(results) {
+            if (!GOOGLE_SHEET_SCRIPT_URL || GOOGLE_SHEET_SCRIPT_URL.trim() === '') {
+                return; // Belum dikonfigurasi, lewati pengiriman tanpa error
+            }
+
+            const payload = {
+                timestamp: new Date().toLocaleString('id-ID'),
+                nama: appState.identity.nama,
+                kelas: appState.identity.kelas,
+                sekolah: appState.identity.sekolah,
+                totalScore: results.totalScore,
+                category: results.category,
+                dim_perencanaan: `${results.dimensions[0].score} (${results.dimensions[0].percentage}%)`,
+                dim_eksplorasi: `${results.dimensions[1].score} (${results.dimensions[1].percentage}%)`,
+                dim_dunia_kerja: `${results.dimensions[2].score} (${results.dimensions[2].percentage}%)`,
+                dim_keputusan: `${results.dimensions[3].score} (${results.dimensions[3].percentage}%)`,
+                dim_realisme: `${results.dimensions[4].score} (${results.dimensions[4].percentage}%)`,
+                answers: {}
+            };
+
+            for (let i = 1; i <= 30; i++) {
+                payload.answers[`Q${i}`] = appState.answers[i] || '';
+            }
+
+            try {
+                await fetch(GOOGLE_SHEET_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                console.log('Data berhasil dikirim ke Google Sheets.');
+            } catch (err) {
+                console.error('Gagal mengirim data ke Google Sheets:', err);
+            }
+        }
+
+        /**
+         * 5A. FUNGSI SKORING PER BUTIR SOAL (FAVORABLE & UNFAVORABLE / REVERSE SCORING)
+         */
+        function scoreItem(questionNum, answer) {
+            const isUnfavorable = UNFAVORABLE_NUMBERS.has(questionNum);
+            const favorableMap = { SS: 4, S: 3, TS: 2, STS: 1 };
+            const unfavorableMap = { SS: 1, S: 2, TS: 3, STS: 4 };
+            const map = isUnfavorable ? unfavorableMap : favorableMap;
+            return map[answer] || 0;
+        }
+
+        function calculateAssessmentResults() {
+            // Pastikan identitas valid dan 30 soal lengkap
+            if (!isIdentityValid() || getAnsweredCount() < 30) {
+                return null;
+            }
+
+            const dimensionResults = DIMENSIONS_META.map((dim, idx) => {
+                let dimScore = 0;
+                for (let qNum = dim.range[0]; qNum <= dim.range[1]; qNum++) {
+                    const ans = appState.answers[qNum];
+                    const itemScore = scoreItem(qNum, ans);
+                    if (itemScore < 1 || itemScore > 4) {
+                        throw new Error(`Skor soal #${qNum} tidak valid.`);
+                    }
+                    dimScore += itemScore;
+                }
+
+                // Validasi rentang skor dimensi: 6 - 24
+                if (dimScore < 6 || dimScore > 24) {
+                    throw new Error(`Skor dimensi ${dim.name} di luar rentang (6-24).`);
+                }
+
+                // Rumus persentase capaian dimensi: ((Skor dimensi - 6) / 18) * 100%
+                const percentage = ((dimScore - 6) / 18) * 100;
+
+                return {
+                    ...dim,
+                    index: idx,
+                    score: dimScore,
+                    percentage: Number(percentage.toFixed(1))
+                };
+            });
+
+            // Total skor = penjumlahan seluruh 5 skor dimensi (rentang 30 - 120)
+            const totalScore = dimensionResults.reduce((acc, d) => acc + d.score, 0);
+
+            if (totalScore < 30 || totalScore > 120) {
+                throw new Error(`Total skor (${totalScore}) di luar rentang 30-120.`);
+            }
+
+            // Kategori Total Skor (tepat tanpa tumpang tindih)
+            let category = '';
+            let generalInterpretation = '';
+            if (totalScore >= 98 && totalScore <= 120) {
+                category = 'Sangat Tinggi / Matang';
+                generalInterpretation = 'Kamu memiliki tingkat kematangan karier yang sangat baik. Kamu sudah aktif mengeksplorasi peluang, memahami tuntutan dunia kerja/kuliah, serta mampu menyelaraskan rencana masa depan dengan potensi dan kondisi dirimu secara realistis.';
+            } else if (totalScore >= 75 && totalScore <= 97) {
+                category = 'Tinggi / Cukup Matang';
+                generalInterpretation = 'Kesiapan perencanaan kariermu tergolong baik dan terarah. Sebagian besar aspek pengembangan karier sudah kamu kuasai, namun masih ada beberapa dimensi spesifik yang dapat diperkuat agar keputusan pasca-SMK semakin mantap.';
+            } else if (totalScore >= 53 && totalScore <= 74) {
+                category = 'Sedang / Perlu Pendampingan';
+                generalInterpretation = 'Kamu mulai memikirkan arah karier setelah lulus SMK, tetapi masih memerlukan informasi lebih mendalam serta pendampingan dari Guru BK untuk memperjelas rencana, pilihan studi/kerja, dan pengenalan potensi diri.';
+            } else {
+                category = 'Rendah / Butuh Layanan Intensif';
+                generalInterpretation = 'Kamu saat ini masih mengalami kebingungan atau belum memiliki gambaran konkret mengenai rencana masa depan setelah SMK. Sangat disarankan mengikuti layanan bimbingan dan konseling secara intensif bersama Guru BK.';
+            }
+
+            // Urutkan untuk mencari 2 tertinggi dan 2 terendah
+            const sortedDesc = [...dimensionResults].sort((a, b) => b.score - a.score || a.index - b.index);
+            const sortedAsc = [...dimensionResults].sort((a, b) => a.score - b.score || a.index - b.index);
+
+            const highestTwo = sortedDesc.slice(0, 2);
+            const lowestTwo = sortedAsc.slice(0, 2);
+
+            return {
+                totalScore,
+                category,
+                generalInterpretation,
+                dimensions: dimensionResults,
+                highestTwo,
+                lowestTwo
+            };
+        }
+
+        /**
+         * 6. RENDER HALAMAN HASIL & RADAR CHART
+         */
+        function renderResultPage() {
+            const answeredCount = getAnsweredCount();
+            const lockedView = document.getElementById('result-locked-view');
+            const reportView = document.getElementById('result-report-view');
+
+            if (!isIdentityValid() || answeredCount < 30) {
+                lockedView.style.display = 'block';
+                reportView.style.display = 'none';
+                document.getElementById('lockedStatusText').innerHTML = `
+                    Progres saat ini: <strong>${answeredCount} dari 30 soal</strong> telah dijawab. 
+                    Selesaikan seluruh 30 butir soal untuk membuka laporan analisis kematangan karier dan rekomendasi layanan BK.
+                `;
+                return;
+            }
+
+            const results = calculateAssessmentResults();
+            if (!results) return;
+
+            lockedView.style.display = 'none';
+            reportView.style.display = 'block';
+
+            // Identitas & Tanggal
+            document.getElementById('resIdentityLine').textContent = 
+                `${appState.identity.nama}  •  ${appState.identity.kelas}  •  ${appState.identity.sekolah}`;
+            document.getElementById('resDateText').textContent = appState.completedAt || new Date().toLocaleDateString('id-ID');
+
+            // Total Skor & Kategori
+            document.getElementById('resTotalScore').textContent = results.totalScore;
+            document.getElementById('resCategoryBadge').textContent = results.category;
+            document.getElementById('resGeneralInterpretation').textContent = results.generalInterpretation;
+
+            // Rincian 5 Dimensi
+            const dimGrid = document.getElementById('resDimensionsGrid');
+            dimGrid.innerHTML = '';
+            results.dimensions.forEach(d => {
+                const item = document.createElement('div');
+                item.className = 'dim-card';
+                item.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;">
+                        <strong style="font-size: 0.95rem;">${d.name}</strong>
+                        <span style="font-size: 0.85rem; color: var(--accent-cyan); font-weight: 700;">
+                            ${d.score}/24 (${d.percentage}%)
+                        </span>
+                    </div>
+                    <div class="dim-bar-bg">
+                        <div class="dim-bar-fill" style="width: ${d.percentage}%;"></div>
+                    </div>
+                `;
+                dimGrid.appendChild(item);
+            });
+
+            // 2 Dimensi Tertinggi
+            const highContainer = document.getElementById('resHighestDims');
+            highContainer.innerHTML = results.highestTwo.map(d => `
+                <div style="margin-bottom: 0.65rem;">
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem;">
+                        <span>${d.name}</span>
+                        <span style="color: var(--accent-cyan);">Skor ${d.score} (${d.percentage}%)</span>
+                    </div>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary);">Aspek ini merupakan modal kuat dalam kesiapan kariermu.</p>
+                </div>
+            `).join('');
+
+            // 2 Dimensi Terendah
+            const lowContainer = document.getElementById('resLowestDims');
+            lowContainer.innerHTML = results.lowestTwo.map(d => `
+                <div style="margin-bottom: 0.65rem;">
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem;">
+                        <span>${d.name}</span>
+                        <span style="color: var(--accent-purple);">Skor ${d.score} (${d.percentage}%)</span>
+                    </div>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary);">Aspek ini menjadi prioritas utama untuk ditingkatkan melalui layanan BK.</p>
+                </div>
+            `).join('');
+
+            // Narasi Interpretasi & Rekomendasi Layanan BK Spesifik Berdasarkan Dimensi Terendah
+            const lowNames = results.lowestTwo.map(d => `<strong>${d.name}</strong>`).join(' dan ');
+            const highNames = results.highestTwo.map(d => `<strong>${d.name}</strong>`).join(' serta ');
+            document.getElementById('resDetailedNarrative').innerHTML = `
+                Berdasarkan profil capaian kelima dimensi perkembangan karier Donald E. Super, kekuatan utama ${appState.identity.nama} terletak pada aspek ${highNames}. 
+                Sementara itu, aspek yang paling membutuhkan perhatian dan pendampingan lebih lanjut adalah ${lowNames}. Berikut rekomendasi tindak lanjut layanan Bimbingan dan Konseling yang disesuaikan dengan profilmu:
+            `;
+
+            // Tentukan dimensi target rekomendasi (2 dimensi terendah + dimensi lain jika skornya < 15)
+            const targetDimsForBK = [...results.lowestTwo];
+            results.dimensions.forEach(d => {
+                if (d.score < 15 && !targetDimsForBK.some(t => t.id === d.id)) {
+                    targetDimsForBK.push(d);
+                }
+            });
+
+            const bkContainer = document.getElementById('resBkRecommendations');
+            bkContainer.innerHTML = targetDimsForBK.map(d => `
+                <div class="rekomendasi-item">
+                    <div style="font-weight: 700; font-size: 0.94rem; color: var(--accent-cyan); margin-bottom: 0.25rem;">
+                        Fokus Pengembangan: ${d.name} (Skor: ${d.score}/24 • ${d.percentage}%)
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-primary);">${d.bkRecommendation}</p>
+                </div>
+            `).join('');
+
+            // Render Chart.js Radar Chart
+            renderRadarChart(results.dimensions);
+        }
+
+        function renderRadarChart(dimensions) {
+            const ctx = document.getElementById('careerRadarChart').getContext('2d');
+            if (radarChartInstance) {
+                radarChartInstance.destroy();
+            }
+
+            const labels = [
+                'Perencanaan Karier',
+                'Eksplorasi Karier',
+                'Pengetahuan Dunia Kerja',
+                'Pengambilan Keputusan Karier',
+                'Realisme / Kristalisasi Konsep Diri'
+            ];
+            const dataValues = dimensions.map(d => d.percentage);
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Capaian Dimensi (%)',
+                        data: dataValues,
+                        backgroundColor: 'rgba(0, 240, 255, 0.22)',
+                        borderColor: '#00F0FF',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: '#B026FF',
+                        pointBorderColor: '#FFFFFF',
+                        pointHoverBackgroundColor: '#FFFFFF',
+                        pointHoverBorderColor: '#00F0FF',
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20,
+                                color: '#B8C0CC',
+                                backdropColor: 'transparent',
+                                font: { size: 10 }
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.14)'
+                            },
+                            angleLines: {
+                                color: 'rgba(255, 255, 255, 0.16)'
+                            },
+                            pointLabels: {
+                                color: '#FFFFFF',
+                                font: {
+                                    family: "'Plus Jakarta Sans', sans-serif",
+                                    size: 11,
+                                    weight: '600'
+                                },
+                                callback: function(label) {
+                                    // Pecah label panjang agar rapi di layar kecil
+                                    if (label.length > 20) {
+                                        const words = label.split(' ');
+                                        const mid = Math.ceil(words.length / 2);
+                                        return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#1A1A22',
+                            titleColor: '#00F0FF',
+                            bodyColor: '#FFFFFF',
+                            borderColor: 'rgba(255,255,255,0.2)',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    return `Capaian: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * 7. FITUR EKSPOR HASIL (PNG, SHARE, ULANGI TES)
+         */
+        async function downloadResultPNG() {
+            const targetEl = document.getElementById('printable-result-area');
+            const toolbar = targetEl.querySelector('.action-toolbar');
+            const btnSave = document.getElementById('btnSavePng');
+
+            if (typeof html2canvas === 'undefined') {
+                showToast('Library html2canvas belum siap. Silakan periksa koneksi internet.');
+                return;
+            }
+
+            try {
+                btnSave.disabled = true;
+                btnSave.textContent = 'Memproses Gambar...';
+                toolbar.style.visibility = 'hidden';
+
+                const canvas = await html2canvas(targetEl, {
+                    backgroundColor: '#0D0D0F',
+                    scale: 2,
+                    useCORS: true
+                });
+
+                const link = document.createElement('a');
+                const safeName = (appState.identity.nama || 'Siswa_SMK').replace(/[^a-zA-Z0-9]/g, '_');
+                link.download = `Hasil_Asesmen_Karier_${safeName}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                showToast('Gambar hasil asesmen berhasil diunduh!');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal menyimpan PNG. Gunakan fitur Cetak PDF sebagai alternatif.');
+            } finally {
+                toolbar.style.visibility = 'visible';
+                btnSave.disabled = false;
+                btnSave.textContent = '🖼 Simpan PNG';
+            }
+        }
+
+        async function shareResult() {
+            const results = calculateAssessmentResults();
+            if (!results) return;
+
+            const shareText = 
+`Hasil Asesmen Perencanaan Karier Super
+Nama: ${appState.identity.nama}
+Kelas: ${appState.identity.kelas} (${appState.identity.sekolah})
+Total Skor: ${results.totalScore}/120
+Kategori: ${results.category}
+Dimensi Tertinggi: ${results.highestTwo.map(d => `${d.name} (${d.percentage}%)`).join(', ')}
+Prioritas Pengembangan: ${results.lowestTwo.map(d => `${d.name} (${d.percentage}%)`).join(', ')}`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Hasil Asesmen Perencanaan Karier Super',
+                        text: shareText
+                    });
+                    return;
+                } catch (err) {
+                    // Jika dibatalkan atau gagal, lanjut ke fallback salin teks
+                }
+            }
+
+            // Fallback: Salin ke clipboard
+            try {
+                await navigator.clipboard.writeText(shareText);
+                showToast('Ringkasan hasil berhasil disalin ke clipboard!');
+            } catch (e) {
+                showToast('Tidak dapat menyalin otomatis. Silakan gunakan tombol Cetak PDF.');
+            }
+        }
+
+        function openResetModal() {
+            document.getElementById('resetModal').classList.add('open');
+        }
+
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.remove('open');
+        }
+
+        function confirmResetAssessment() {
+            localStorage.removeItem(STORAGE_KEY);
+            appState = {
+                identity: { nama: '', kelas: '', sekolah: '' },
+                answers: {},
+                currentStep: 0,
+                completedAt: null
+            };
+            closeResetModal();
+            showToast('Data asesmen lama telah dihapus. Silakan mulai tes baru.');
+            navigateTo('tes');
+        }
+
+        /**
+         * 8. PROFIL PENGEMBANG YANG DAPAT DIEDIT
+         */
+        function loadDevProfile() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(DEV_STORAGE_KEY));
+                if (saved) {
+                    if (saved.name1) document.getElementById('dispDevName1').textContent = saved.name1;
+                    if (saved.role1) document.getElementById('dispDevRole1').textContent = saved.role1;
+                    if (saved.name2) document.getElementById('dispDevName2').textContent = saved.name2;
+                    if (saved.role2) document.getElementById('dispDevRole2').textContent = saved.role2;
+                    if (saved.name3) document.getElementById('dispDevName3').textContent = saved.name3;
+                    if (saved.role3) document.getElementById('dispDevRole3').textContent = saved.role3;
+                    if (saved.inst) document.getElementById('dispDevInst').textContent = saved.inst;
+                    if (saved.contact) document.getElementById('dispDevContact').textContent = saved.contact;
+                }
+            } catch (e) {}
+        }
+
+        function toggleDevEditor() {
+            const form = document.getElementById('devProfileForm');
+            const isHidden = form.style.display === 'none';
+            if (isHidden) {
+                document.getElementById('editDevName1').value = document.getElementById('dispDevName1').textContent;
+                document.getElementById('editDevRole1').value = document.getElementById('dispDevRole1').textContent;
+                document.getElementById('editDevName2').value = document.getElementById('dispDevName2').textContent;
+                document.getElementById('editDevRole2').value = document.getElementById('dispDevRole2').textContent;
+                document.getElementById('editDevName3').value = document.getElementById('dispDevName3').textContent;
+                document.getElementById('editDevRole3').value = document.getElementById('dispDevRole3').textContent;
+                document.getElementById('editDevInst').value = document.getElementById('dispDevInst').textContent;
+                document.getElementById('editDevContact').value = document.getElementById('dispDevContact').textContent;
+                form.style.display = 'block';
+            } else {
+                form.style.display = 'none';
+            }
+        }
+
+        function saveDevProfile() {
+            const name1 = document.getElementById('editDevName1').value.trim() || 'Pengembang 1';
+            const role1 = document.getElementById('editDevRole1').value.trim() || 'Tim Pengembang Media BK';
+            const name2 = document.getElementById('editDevName2').value.trim() || 'Pengembang 2';
+            const role2 = document.getElementById('editDevRole2').value.trim() || 'Tim Pengembang Media BK';
+            const name3 = document.getElementById('editDevName3').value.trim() || 'Pengembang 3';
+            const role3 = document.getElementById('editDevRole3').value.trim() || 'Tim Pengembang Media BK';
+            const inst = document.getElementById('editDevInst').value.trim() || 'Bimbingan dan Konseling';
+            const contact = document.getElementById('editDevContact').value.trim() || '-';
+
+            document.getElementById('dispDevName1').textContent = name1;
+            document.getElementById('dispDevRole1').textContent = role1;
+            document.getElementById('dispDevName2').textContent = name2;
+            document.getElementById('dispDevRole2').textContent = role2;
+            document.getElementById('dispDevName3').textContent = name3;
+            document.getElementById('dispDevRole3').textContent = role3;
+            document.getElementById('dispDevInst').textContent = inst;
+            document.getElementById('dispDevContact').textContent = contact;
+
+            localStorage.setItem(DEV_STORAGE_KEY, JSON.stringify({
+                name1, role1, name2, role2, name3, role3, inst, contact
+            }));
+            document.getElementById('devProfileForm').style.display = 'none';
+            showToast('Identitas tim pengembang berhasil diperbarui!');
+        }
+
+        /**
+         * 9. TOAST NOTIFICATION
+         */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3400);
+        }
+
+        /**
+         * 10. INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStateFromStorage();
+            loadDevProfile();
+            syncTesPageView();
+        });
+    </script>
+</body>
+</html>
